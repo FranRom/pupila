@@ -9,6 +9,7 @@ import type {
   RawAshbyJobWithSlug,
   RawAshbyPrivateJobWithSlug,
   RawBluedoorJob,
+  RawCerulean,
   RawGreenhouseJobWithSlug,
   RawHimalayas,
   RawHnHiringPost,
@@ -207,6 +208,53 @@ export function normalizeWorkingNomads(items: RawWorkingNomads[], fetchedAt: str
         ),
         ...withSalary(extractSalaryFromBody(body)),
         postedAt: safeIso(j.pub_date),
+        fetchedAt,
+        fitScore: 0,
+        categories: [],
+      } satisfies Job,
+    ];
+  });
+}
+
+// The English search card gives pay as display text. A bare $ or ¥ is shared
+// by several currencies; keep the quote without assigning it an ISO code.
+function ceruleanSalary(pay: string | undefined): ReturnType<typeof withSalary> {
+  const salary = pay?.trim() || null;
+  const match = salary?.match(
+    /^(Up to )?(€|£|[A-Z]{3} )([\d,]+(?:\.\d+)?)(?:–([\d,]+(?:\.\d+)?))?\/(hour|day|week|month|year)$/,
+  );
+  if (!match) return { ...withSalary(null), salary };
+  const [, upTo, unit, low, high, period] = match;
+  const currency = unit === '€' ? 'EUR' : unit === '£' ? 'GBP' : unit?.trim();
+  const amount = Number(low?.replaceAll(',', ''));
+  const upper = high ? Number(high.replaceAll(',', '')) : null;
+  return {
+    ...structuredSalary(upTo ? null : amount, upTo ? amount : upper, currency, period),
+    salary,
+  };
+}
+
+export function normalizeCerulean(items: RawCerulean[], fetchedAt: string): Job[] {
+  return items.flatMap((j) => {
+    const title = j.title?.trim();
+    const url = j.url?.trim();
+    if (!title || !url) return [];
+    const location = [...new Set([j.city, j.region, j.country].filter(Boolean))].join(', ') || null;
+    return [
+      {
+        id: makeId('cerulean', url, title),
+        source: 'cerulean',
+        title,
+        company: j.brand?.name?.trim() || null,
+        url,
+        location,
+        // Search cards have no work-arrangement field. A title like "Global
+        // Merchandising Director" doesn't tell us that a role is remote.
+        remote: inferRemote(location),
+        body: asPlain(j.description || j.summary),
+        tags: joinTags([j.employmentType, j.seniorityLevel, j.industry, j.department]),
+        ...ceruleanSalary(j.pay),
+        postedAt: safeIso(j.datePosted),
         fetchedAt,
         fitScore: 0,
         categories: [],

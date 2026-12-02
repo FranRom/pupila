@@ -119,6 +119,10 @@
   gap: 0.25rem;
 }
 
+.meta > a {
+  color: var(--accent);
+}
+
 .body {
   flex: 1;
   min-height: 0;

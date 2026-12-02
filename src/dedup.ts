@@ -32,9 +32,10 @@ const SOURCE_PRIORITY: Record<Source, number> = {
   jobicy: 0,
   himalayas: -1,
   remoteyeah: -2,
+  workingnomads: -2.5,
+  cerulean: -2.75,
   // Lowest priority: bluedoor's unique long-tail (providers we can't reach
   // directly) survives, but any overlap loses to a more-specific source.
-  workingnomads: -2.5,
   bluedoor: -3,
 };
 

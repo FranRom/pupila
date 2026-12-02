@@ -64,7 +64,18 @@ export function SwipeCard({ job, body, onSwipe, leaving }: SwipeCardProps) {
 
       <div className={styles.meta}>
         {job.location ? <span>{job.location}</span> : null}
-        <span>{job.source}</span>
+        {job.source === 'cerulean' ? (
+          <a
+            href={job.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            Cerulean
+          </a>
+        ) : (
+          <span>{job.source}</span>
+        )}
         <span>{relativeTime(job.postedAt)}</span>
       </div>
 

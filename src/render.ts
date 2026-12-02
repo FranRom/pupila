@@ -41,6 +41,7 @@ const SOURCES = [
   'remoteyeah',
   'jobicy',
   'himalayas',
+  'cerulean',
   'workingnomads',
   'habr',
   'bluedoor',
@@ -174,7 +175,7 @@ function renderRemovedSection(removedJobs: Job[]): string {
   const sorted = [...removedJobs].sort((a, b) => b.fitScore - a.fitScore);
   return `## 🗑 Removed since last run (${removedJobs.length})
 
-_Postings present in the previous run that are gone today (filled, withdrawn, or upstream pulled them). Showing top ${Math.min(10, sorted.length)} by previous fit score._
+_Postings from the previous run that are absent today. A posting can close or move outside a source’s recent results. Showing top ${Math.min(10, sorted.length)} by previous fit score._
 
 ${renderTable(sorted, 10)}
 `;
