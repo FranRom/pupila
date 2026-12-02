@@ -7,6 +7,7 @@ import { fetchAiJobsNet } from './fetchers/aijobsnet.js';
 import { fetchAshby } from './fetchers/ashby.js';
 import { fetchAshbyPrivate } from './fetchers/ashby-private.js';
 import { fetchBluedoor } from './fetchers/bluedoor.js';
+import { fetchCerulean } from './fetchers/cerulean.js';
 import { fetchCryptoJobsList } from './fetchers/cryptojobslist.js';
 import { fetchGreenhouse } from './fetchers/greenhouse.js';
 import { fetchHabr } from './fetchers/habr.js';
@@ -32,6 +33,7 @@ import {
   normalizeAshby,
   normalizeAshbyPrivate,
   normalizeBluedoor,
+  normalizeCerulean,
   normalizeCryptoJobsList,
   normalizeGreenhouse,
   normalizeHabr,
@@ -170,6 +172,7 @@ async function main(): Promise<void> {
     processFetcher('jobicy', fetchJobicy, normalizeJobicy, fetchedAt, today),
     processFetcher('workingnomads', fetchWorkingNomads, normalizeWorkingNomads, fetchedAt, today),
     processFetcher('habr', fetchHabr, normalizeHabr, fetchedAt, today),
+    processFetcher('cerulean', fetchCerulean, normalizeCerulean, fetchedAt, today),
     processFetcher('himalayas', fetchHimalayas, normalizeHimalayas, fetchedAt, today),
     processFetcher(
       'weworkremotely',

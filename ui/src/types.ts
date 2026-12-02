@@ -19,6 +19,7 @@ export type Source =
   | 'remoteyeah'
   | 'jobicy'
   | 'himalayas'
+  | 'cerulean'
   | 'cryptojobslist'
   | 'web3career'
   | 'aijobsnet'

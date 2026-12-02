@@ -10,6 +10,7 @@ export const SOURCES = [
   'remoteyeah',
   'jobicy',
   'himalayas',
+  'cerulean',
   'cryptojobslist',
   'web3career',
   'aijobsnet',
@@ -236,6 +237,23 @@ export interface RawRemoteOk {
   description?: string;
   date?: string;
   epoch?: number;
+}
+
+export interface RawCerulean {
+  url: string;
+  title: string;
+  brand?: { name?: string };
+  city?: string;
+  region?: string;
+  country?: string;
+  description?: string;
+  summary?: string;
+  datePosted?: string;
+  pay?: string;
+  employmentType?: string;
+  seniorityLevel?: string;
+  industry?: string;
+  department?: string;
 }
 
 // Jobicy's public v2 remote-jobs feed. Salary fields appear only on listings
